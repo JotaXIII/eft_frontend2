@@ -1,0 +1,142 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./";
+
+@theme {
+  --color-paper: #f6f0e7;
+  --color-ink: #2e211c;
+  --color-muted: #6b5a53;
+  --color-line: #e6d9cc;
+  --color-moss: #e4ede0;
+  --color-clay: #f7e6df;
+  --color-rust: #853c33;
+  --color-accent: #74363e;
+  --color-lavender: #eee3d5;
+  --font-display: Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+@layer components {
+  .hero {
+    background: linear-gradient(112deg, #29141a 15%, #74363e 100%);
+  }
+
+  .hero-featured {
+    background-color: #29141a;
+    --hero-shade: linear-gradient(90deg, #211014 0%, #231116e0 29%, #23111644 70%);
+    background-image: var(--hero-shade), url("./assets/hero.webp");
+    background-position: center, center 53%;
+    background-size: cover;
+  }
+
+  .copy-stat {
+    --stat-ink: #345c45;
+    --stat-surface: #eaf3e9;
+    --stat-edge: #b8ceba;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: .4rem;
+    min-width: 0;
+    padding: .65rem .65rem .65rem .75rem;
+    border: 1px solid var(--stat-edge);
+    border-left: .22rem solid var(--stat-ink);
+    border-radius: .7rem;
+    color: var(--stat-ink);
+    background: linear-gradient(125deg, white, var(--stat-surface) 70%);
+  }
+
+  .copy-stat[data-state="unavailable"] {
+    --stat-ink: #8d373d;
+    --stat-surface: #fae8e7;
+    --stat-edge: #e6bfc0;
+  }
+
+  .copy-stat[data-state="loaned"] {
+    --stat-ink: #81522a;
+    --stat-surface: #f6eadb;
+    --stat-edge: #ddc5a7;
+  }
+
+  .copy-stat dt {
+    grid-column: 1 / -1;
+    color: var(--stat-ink);
+    font-size: .6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .copy-stat dd {
+    margin-top: .22rem;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .copy-stat::after {
+    display: grid;
+    grid-column: 2;
+    grid-row: 2;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1px solid var(--stat-edge);
+    border-radius: 50%;
+    background-color: #ffffff99;
+    font-family: system-ui, sans-serif;
+    font-size: .78rem;
+    font-weight: 800;
+    content: "✓" / "";
+  }
+
+  .copy-stat[data-state="unavailable"]::after {
+    content: "–" / "";
+  }
+
+  .copy-stat[data-state="loaned"]::after {
+    content: "↗" / "";
+  }
+
+  .cover-stage {
+    background-color: #3d2027;
+    background-image: radial-gradient(ellipse at 50% 100%, #a26b70 0%, #572f39 52%, #351c24 100%);
+  }
+
+  .cover-stage[data-genre="Fantasía"] {
+    background-color: #28382e;
+    background-image: radial-gradient(ellipse at 50% 100%, #75816b 0%, #435745 52%, #28382e 100%);
+  }
+
+  .cover-stage[data-genre="Ciencia ficción"] {
+    background-color: #202e40;
+    background-image: radial-gradient(ellipse at 50% 100%, #698097 0%, #354c65 52%, #1f2d3d 100%);
+  }
+
+  .cover-stage::before {
+    position: absolute;
+    inset: .7rem;
+    border: 1px solid #ffffff26;
+    border-radius: .55rem;
+    content: "";
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-featured {
+    --hero-shade: linear-gradient(90deg, #211014f2 0%, #231116b5 62%, #23111655 100%);
+    background-position: center, 65% center;
+  }
+}
